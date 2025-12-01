@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Links Ford Focus - AUTODOC</title>
+<style>
+    body {
+        background: #fafafa;
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+        color: #222;
+    }
+    ul {
+        width: 90%;
+        max-width: 700px;
+        margin: auto;
+        margin-top: 30px;
+        list-style: none;
+        padding: 0;
+    }
+    li {
+        background: #fff;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    a {
+        font-size: 18px;
+        color: #0066cc;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<h1>Links de videos del Ford Focus — AUTODOC</h1>
+
+<ul id="lista"></ul>
+
+<script>
+const API_KEY = "TU_API_KEY_AQUI";   // <-- Pega tu API KEY aquí
+const CHANNEL_ID = "UCbGwOQx6v_-gvo2kO4Lq2nQ"; // Canal AUTODOC ES
+const searchQuery = "Ford Focus";
+
+async function cargarLinks() {
+
+    let url = `https://www.googleapis.com/youtube/v3/search?key=${API_KEY}&channelId=${CHANNEL_ID}&part=snippet&type=video&maxResults=50&q=${encodeURIComponent(searchQuery)}`;
+
+    let res = await fetch(url);
+    let data = await res.json();
+
+    const lista = document.getElementById("lista");
+
+    data.items.forEach(video => {
+        const videoId = video.id.videoId;
+        const titulo = video.snippet.title;
+        const link = `https://www.youtube.com/watch?v=${videoId}`;
+
+        lista.innerHTML += `
+            <li>
+                <a href="${link}" target="_blank">${titulo}</a>
+                <br>
+                <small>${link}</small>
+            </li>
+        `;
+    });
+}
+
+cargarLinks();
+</script>
+
+</body>
+</html>
